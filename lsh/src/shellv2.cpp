@@ -95,17 +95,15 @@ int main(){
 	vector<string>input_SEGM;
 	string tkn;
 	
-	for(int i=0;i<input.size();i++){
-		if(input[i]==' '){
+	for(char c:input){
+		if(c==' '){
 			input_SEGM.push_back(tkn);
 			tkn.clear();
 			
 		}else{
-			tkn+=input[i];
+			tkn+=c;
 		}
 	}
-	input_SEGM.push_back(tkn);
-	tkn.clear();
 
 	input_PUSH=input_SEGM;
 	input_SEGM.clear();
