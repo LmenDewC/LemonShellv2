@@ -97,14 +97,18 @@ int main(){
 	
 	for(char c:input){
 		if(c==' '){
-			input_SEGM.push_back(tkn);
-			tkn.clear();
-			
-		}else{
-			tkn+=c;
+			if(!tkn.empty()){
+				input_SEGM.push_back(tkn);
+				tkn.clear();
+			}
+			continue;
 		}
+		tkn+=c;
 	}
-
+	if(!tkn.empty()){
+		input_SEGM.push_back(tkn);
+		tkn.clear();
+	}
 	input_PUSH=input_SEGM;
 	input_SEGM.clear();
 
